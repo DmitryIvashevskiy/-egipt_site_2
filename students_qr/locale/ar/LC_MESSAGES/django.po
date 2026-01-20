@@ -1,0 +1,268 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-20 15:00+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#: main/templates/students/student_list.html:7
+msgid "База данных студентов"
+msgstr "قاعدة بيانات الطلاب"
+
+#: main/templates/students/student_list.html:56
+msgid "Система управления студентами"
+msgstr "نظام إدارة الطلاب"
+
+#: main/templates/students/student_list.html:60
+#: templates/students/certificate_detail.html:57
+msgid "Добро пожаловать"
+msgstr "مرحباً بك"
+
+#: main/templates/students/student_list.html:63
+#: templates/students/certificate_detail.html:62
+msgid "Выйти"
+msgstr "تسجيل الخروج"
+
+#: main/templates/students/student_list.html:66
+#: templates/students/certificate_detail.html:65
+msgid "Войти"
+msgstr "تسجيل الدخول"
+
+#: main/templates/students/student_list.html:74
+msgid "Список студентов"
+msgstr "قائمة الطلاب"
+
+#: main/templates/students/student_list.html:77
+msgid "Добавить студента"
+msgstr "إضافة طالب"
+
+#: main/templates/students/student_list.html:85
+msgid "ФИО (английский)"
+msgstr "الاسم الكامل (بالإنجليزية)"
+
+#: main/templates/students/student_list.html:86
+msgid "Номер паспорта"
+msgstr "رقم جواز السفر"
+
+#: main/templates/students/student_list.html:87
+msgid "Дата рождения"
+msgstr "تاريخ الميلاد"
+
+#: main/templates/students/student_list.html:88
+msgid "Действия"
+msgstr "الإجراءات"
+
+#: main/templates/students/student_list.html:98
+msgid "Открыть"
+msgstr "فتح"
+
+#: main/templates/students/student_list.html:104
+msgid "Нет данных о студентах"
+msgstr "لا توجد بيانات عن الطلاب"
+
+#: main/templates/students/student_list.html:118
+msgid "Адрес"
+msgstr "العنوان"
+
+#: main/templates/students/student_list.html:118
+msgid "г. Москва, ул. Студенческая, д. 15"
+msgstr "موسكو، شارع الطلاب، 15"
+
+#: main/templates/students/student_list.html:119
+msgid "Телефон"
+msgstr "الهاتف"
+
+#: templates/students/certificate_detail.html:26
+msgid "Сертификат"
+msgstr "الشهادة"
+
+#: templates/students/certificate_detail.html:55
+msgid "Переключить на арабский"
+msgstr "التبديل إلى العربية"
+
+#: templates/students/certificate_detail.html:56
+msgid "Переключить на русский"
+msgstr "Переключить на русский"
+
+#: templates/students/certificate_detail.html:71
+msgid "Бюро культуры Арабской Республики Египет в Российской Федерации подтверждает подлинность данного документа"
+msgstr "تؤكد المكتب الثقافي لجمهورية مصر العربية في الاتحاد الروسي صحة هذه الوثيقة"
+
+#: templates/students/certificate_detail.html:75
+msgid "Назад к профилю студента"
+msgstr "العودة إلى ملف الطالب"
+
+#: templates/students/certificate_detail.html:83
+msgid "Справка"
+msgstr "الوثيقة"
+
+#: templates/students/certificate_detail.html:88
+msgid "Основная информация"
+msgstr "المعلومات الأساسية"
+
+#: templates/students/certificate_detail.html:91
+#: templates/students/diploma_detail.html:84
+msgid "ФИО студента"
+msgstr "اسم الطالب الكامل"
+
+#: templates/students/certificate_detail.html:95
+#: templates/students/diploma_detail.html:88
+msgid "ФИО (арабский)"
+msgstr "الاسم الكامل (عربي)"
+
+#: templates/students/certificate_detail.html:99
+#: templates/students/diploma_detail.html:92
+msgid "Год рождения"
+msgstr "سنة الميلاد"
+
+#: templates/students/certificate_detail.html:103
+msgid "Тип справки"
+msgstr "نوع الوثيقة"
+
+#: templates/students/certificate_detail.html:107
+msgid "Номер справки"
+msgstr "رقم الوثيقة"
+
+#: templates/students/certificate_detail.html:111
+msgid "Дата выдачи"
+msgstr "تاريخ الإصدار"
+
+#: templates/students/certificate_detail.html:117
+#: templates/students/diploma_detail.html:135
+msgid "Образовательная информация"
+msgstr "المعلومات التعليمية"
+
+#: templates/students/certificate_detail.html:120
+msgid "Учебное учреждение"
+msgstr "المؤسسة التعليمية"
+
+#: templates/students/certificate_detail.html:124
+#: templates/students/diploma_detail.html:139
+msgid "Направление / специальность"
+msgstr "التخصص / المجال"
+
+#: templates/students/certificate_detail.html:128
+#: templates/students/diploma_detail.html:143
+msgid "Уровень образования"
+msgstr "مستوى التعليم"
+
+#: templates/students/certificate_detail.html:132
+msgid "Курс обучения"
+msgstr "السنة الدراسية"
+
+#: templates/students/certificate_detail.html:136
+msgid "Форма обучения"
+msgstr "نظام الدراسة"
+
+#: templates/students/certificate_detail.html:142
+msgid "Периоды и назначение"
+msgstr "الفترات والغرض"
+
+#: templates/students/certificate_detail.html:145
+msgid "Период обучения"
+msgstr "فترة الدراسة"
+
+#: templates/students/certificate_detail.html:152
+msgid "Период действия справки"
+msgstr "فترة صلاحية الوثيقة"
+
+#: templates/students/certificate_detail.html:161
+msgid "Цель выдачи"
+msgstr "الغرض من الإصدار"
+
+#: templates/students/certificate_detail.html:169
+#: templates/students/diploma_detail.html:154
+msgid "Скан"
+msgstr "نسخة ممسوحة ضوئياً"
+
+#: templates/students/certificate_detail.html:184
+#: templates/students/diploma_detail.html:179
+msgid "Скачать PDF"
+msgstr "تحميل PDF"
+
+#: templates/students/certificate_detail.html:188
+#: templates/students/diploma_detail.html:192
+msgid "Скачать изображение"
+msgstr "تحميل الصورة"
+
+#: templates/students/certificate_detail.html:192
+#: templates/students/diploma_detail.html:195
+msgid "Увеличить"
+msgstr "تكبير"
+
+#: templates/students/certificate_detail.html:206
+msgid "Ваш браузер не поддерживает просмотр PDF."
+msgstr "متصفحك لا يدعم عرض ملفات PDF."
+
+#: templates/students/certificate_detail.html:207
+msgid "Скачайте файл"
+msgstr "قم بتنزيل الملف"
+
+#: templates/students/certificate_detail.html:220
+#: templates/students/diploma_detail.html:200
+msgid "Скан не загружен"
+msgstr "لم يتم تحميل نسخة ممسوحة ضوئياً"
+
+#: templates/students/certificate_detail.html:229
+#: templates/students/diploma_detail.html:209
+msgid "QR код"
+msgstr "رمز QR"
+
+#: templates/students/certificate_detail.html:240
+#: templates/students/diploma_detail.html:222
+msgid "Скачать QR код"
+msgstr "تحميل رمز QR"
+
+#: templates/students/certificate_detail.html:252
+#: templates/students/diploma_detail.html:234
+msgid "Международный образовательный центр"
+msgstr "المركز التعليمي الدولي"
+
+#: templates/students/diploma_detail.html:13
+msgid "Диплом"
+msgstr "الدبلوم"
+
+#: templates/students/diploma_detail.html:53
+msgid "Бюро культуры Арабской Республики Египет в Российской Федерации подтверждает подлинность данного документа!"
+msgstr "تؤكد المكتب الثقافي لجمهورية مصر العربية في الاتحاد الروسي صحة هذه الوثيقة!"
+
+#: templates/students/diploma_detail.html:96
+msgid "Тип диплома"
+msgstr "نوع الدبلوم"
+
+#: templates/students/diploma_detail.html:100
+msgid "Номер диплома"
+msgstr "رقم الدبلوم"
+
+#: templates/students/diploma_detail.html:104
+msgid "Серия диплома"
+msgstr "سلسلة الدبلوم"
+
+#: templates/students/diploma_detail.html:114
+msgid "Реквизиты диплома"
+msgstr "تفاصيل الدبلوم"
+
+#: templates/students/diploma_detail.html:118
+msgid "Регистрационный номер"
+msgstr "رقم التسجيل"
+
+#: templates/students/diploma_detail.html:126
+msgid "Статус документа"
+msgstr "حالة الوثيقة"
+
+#: templates/students/diploma_detail.html:147
+msgid "Организация / университет"
+msgstr "المؤسسة / الجامعة"

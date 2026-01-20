@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+{% load i18n %}
+<html lang="{{ request.LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "База данных студентов" %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'students/css/style.css' %}">
+    <style>
+        .language-switcher {
+            margin-left: 20px;
+            display: inline-block;
+        }
+        .language-switcher form {
+            display: inline;
+        }
+        
+        .language-btn {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            color: #495057;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .language-btn:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+        
+        .language-btn:active {
+            background: #dee2e6;
+        }
+
+        .current-language {
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        /* Для RTL (арабского) языка */
+        html[dir="rtl"] body {
+            text-align: right;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        html[dir="rtl"] .header-content,
+        html[dir="rtl"] .footer-content {
+            direction: rtl;
+        }
+        html[dir="rtl"] table {
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    {% if user.is_superuser %}
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>{% block header_title %}{% trans "Система управления студентами" %}{% endblock %}</h1>
+            
+            <div class="auth-info">
+                <!-- Переключатель языка -->
+                <div class="language-switcher">
+                    <form method="post" action="{% url 'students:toggle_language' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="language-btn">
+                            {% if request.LANGUAGE_CODE == 'ru' %}
+                                عربي <!-- Арабский текст -->
+                            {% else %}
+                                Русский <!-- Русский текст -->
+                            {% endif %}
+                        </button>
+                    </form>
+                </div>
+                
+                {% if user.is_authenticated %}
+                    <span class="user-greeting">{% trans "Добро пожаловать" %}, {{ user.username }}!</span>
+                    <form method="post" action="{% url 'students:logout' %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-logout">{% trans "Выйти" %}</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'students:login' %}" class="btn-login">{% trans "Войти" %}</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h2 class="page-title">{% trans "Список студентов" %}</h2>
+        {% if is_admin %}
+        <a href="{% url 'students:add_student' %}" class="btn btn-primary">
+            ➕ {% trans "Добавить студента" %}
+        </a>
+        {% endif %}
+        
+        <div class="student-table-container">
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th>{% trans "ФИО (английский)" %}</th>
+                        <th>{% trans "Номер паспорта" %}</th>
+                        <th>{% trans "Дата рождения" %}</th>
+                        <th>{% trans "Действия" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.full_name_english }}</td>
+                        <td>{{ student.passport_number }}</td>
+                        <td>{{ student.birth_date|date:"d.m.Y" }}</td>
+                        <td>
+                        <a href="{% url 'students:student_detail' student.id %}" class="btn">{% trans "Открыть" %}</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            {% trans "Нет данных о студентах" %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="organization-info">
+                <h3>1</h3>
+                <p>{% trans "Адрес: г. Москва, ул. Студенческая, д. 15" %}</p>
+                <p>{% trans "Телефон: +7 (495) 123-45-67" %}</p>
+                <p>{% trans "Email: info@edu-center.ru" %}</p>
+                <p>&copy; 2025 {% trans "Все права защищены" %}</p>
+            </div>
+        </div>
+    </footer>
+    {% endif %}
+    
+    <script>
+        // Динамически меняем направление текста при смене языка
+        document.addEventListener('DOMContentLoaded', function() {
+            var currentLang = '{{ request.LANGUAGE_CODE }}';
+            if (currentLang === 'ar') {
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', 'ar');
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.documentElement.setAttribute('lang', 'ru');
+            }
+        });
+    </script>
+</body>
+</html>

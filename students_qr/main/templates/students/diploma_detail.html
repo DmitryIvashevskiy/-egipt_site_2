@@ -1,0 +1,311 @@
+<!-- templates/students/diploma_detail.html -->
+<!DOCTYPE html>
+{% load i18n %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% blocktrans %}Диплом №{{ diploma.diploma_number }} - {{ student.full_name_english }}{% endblocktrans %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'students/css/style.css' %}">
+        <style>
+        .language-switcher {
+            margin-left: 20px;
+            display: inline-block;
+        }
+        
+        .language-btn {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            color: #495057;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .language-btn:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+        
+        .language-btn:active {
+            background: #dee2e6;
+        }
+        
+        /* RTL поддержка */
+        html[dir="rtl"] body {
+            text-align: right;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html[dir="rtl"] .header-content,
+        html[dir="rtl"] .footer-content,
+        html[dir="rtl"] .document-info-grid,
+        html[dir="rtl"] .info-group {
+            direction: rtl;
+        }
+        
+        html[dir="rtl"] .info-label {
+            text-align: right;
+            margin-left: 10px;
+            margin-right: 0;
+        }
+        
+        html[dir="rtl"] .back-button,
+        html[dir="rtl"] .scan-actions {
+            text-align: right;
+        }
+        
+        html[dir="rtl"] .btn {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>{% trans "Диплом" %}</h1>
+            
+            <div class="auth-info">
+                <!-- Переключатель языка -->
+                <div class="language-switcher">
+                    <form method="post" action="{% url 'students:toggle_language' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="language-btn">
+                            {% if request.LANGUAGE_CODE == 'ru' %}
+                                عربي <!-- Арабский текст -->
+                            {% else %}
+                                Русский <!-- Русский текст -->
+                            {% endif %}
+                        </button>
+                    </form>
+                </div>
+                
+                {% if user.is_authenticated %}
+                    <span class="user-greeting">{% trans "Добро пожаловать" %}, {{ user.username }}!</span>
+                    <form method="post" action="{% url 'students:logout' %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-logout">{% trans "Выйти" %}</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'students:login' %}" class="btn-login">{% trans "Войти" %}</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% if user.is_superuser %}
+        <div class="back-button">
+            <a href="{% url 'students:student_detail' student.id %}" class="btn btn-secondary">← {% trans "Назад к профилю студента" %}</a>
+        </div>
+        {% endif %}
+
+        {% if user.is_authenticated and not user.is_superuser %}
+            <div class="user-only-content">
+                <h3>{% trans "Бюро культуры Арабской Республики Египет в Российской Федерации подтверждает подлинность данного документа!" %}</h3>
+                <p>.</p>
+            </div>
+        {% endif %}
+
+        <!-- Полная информация о дипломе -->
+        <section class="document-detail-section">
+            <h2 class="section-title">{% trans "Диплом" %} №{{ diploma.diploma_number }}</h2>
+            
+            <div class="document-info-grid">
+                <!-- Основная информация -->
+                <div class="info-group">
+                    <h3>{% trans "Основная информация" %}</h3>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "ФИО студента:" %}</span>
+                        <span class="info-value">{{ student.full_name_english }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "ФИО (арабский):" %}</span>
+                        <span class="info-value">{{ student.full_name_arabic }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Год рождения:" %}</span>
+                        <span class="info-value">{{ student.birth_date.year }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Тип диплома:" %}</span>
+                        <span class="info-value">{{ diploma.get_diploma_type_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Номер диплома:" %}</span>
+                        <span class="info-value">{{ diploma.diploma_number }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Серия диплома:" %}</span>
+                        <span class="info-value">{{ diploma.diploma_series }}</span>
+                    </div>
+                </div>
+
+                <!-- Реквизиты -->
+                <div class="info-group">
+                    <h3>{% trans "Реквизиты диплома" %}</h3>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Регистрационный номер:" %}</span>
+                        <span class="info-value">{{ diploma.registration_number }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Дата выдачи:" %}</span>
+                        <span class="info-value">{{ diploma.issue_date|date:"d.m.Y" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Статус документа:" %}</span>
+                        <span class="info-value status-{{ diploma.document_status }}">
+                            {{ diploma.get_document_status_display }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Образовательная информация -->
+                <div class="info-group">
+                    <h3>{% trans "Образовательная информация" %}</h3>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Направление / специальность:" %}</span>
+                        <span class="info-value">{{ diploma.major }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Уровень образования:" %}</span>
+                        <span class="info-value">{{ diploma.get_education_level_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Организация / университет:" %}</span>
+                        <span class="info-value">{{ diploma.issuing_organization }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Скан диплома -->
+            <div class="document-scan-section">
+                <h3 class="section-title">{% trans "Скан диплома" %}</h3>
+                
+                {% if diploma.diploma_scan %}
+                    <div class="scan-container">
+                        {% if diploma.diploma_scan.url|lower|slice:'-4:' == '.pdf' %}
+                            <!-- Для PDF файлов -->
+                            <div class="pdf-viewer">
+                                <iframe src="{{ diploma.diploma_scan.url }}" 
+                                        width="100%" 
+                                        height="600px" 
+                                        style="border: 1px solid #ddd; border-radius: 8px;">
+                                    {% trans "Ваш браузер не поддерживает просмотр PDF." %}
+                                    <a href="{{ diploma.diploma_scan.url }}" download>{% trans "Скачайте файл" %}</a>
+                                </iframe>
+                                <div class="scan-actions">
+                                    <a href="{{ diploma.diploma_scan.url }}" 
+                                       download 
+                                       class="btn btn-download">
+                                        📥 {% trans "Скачать PDF" %}
+                                    </a>
+                                </div>
+                            </div>
+                        {% else %}
+                            <!-- Для изображений -->
+                            <div class="image-viewer">
+                                <img src="{{ diploma.diploma_scan.url }}" 
+                                     alt="{% trans 'Скан диплома' %} №{{ diploma.diploma_number }}"
+                                     class="scan-image">
+                                <div class="scan-actions">
+                                    <a href="{{ diploma.diploma_scan.url }}" 
+                                       download 
+                                       class="btn btn-download">
+                                        📥 {% trans "Скачать изображение" %}
+                                    </a>
+                                    <button onclick="zoomImage()" class="btn btn-primary">
+                                        🔍 {% trans "Увеличить" %}
+                                    </button>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <div class="no-scan">
+                        <p>{% trans "Скан диплома не загружен" %}</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- QR код диплома -->
+            {% if is_admin or is_superuser %}
+            {% if diploma.diploma_qr %}
+            <div class="document-scan-section">
+                <h3 class="section-title">{% trans "QR код диплома" %}</h3>
+                <div class="scan-container">
+                    <div class="image-viewer">
+                        <img src="{{ diploma.diploma_qr.url }}" 
+                             alt="{% trans 'QR код диплома' %} №{{ diploma.diploma_number }}"
+                             class="scan-image qr-code">
+                        <div class="scan-actions">
+                            <a href="{{ diploma.diploma_qr.url }}" 
+                               download 
+                               class="btn btn-download">
+                                📥 {% trans "Скачать QR код" %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endif %}
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="organization-info">
+                <h3>{% trans "Международный образовательный центр" %}</h3>
+                <p>&copy; 2024 {% trans "Все права защищены" %}</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function zoomImage() {
+            const image = document.querySelector('.scan-image');
+            if (image && !image.classList.contains('qr-code')) {
+                if (image.style.width === '100%') {
+                    image.style.width = 'auto';
+                    image.style.height = 'auto';
+                    image.style.maxWidth = '100%';
+                    image.style.cursor = 'zoom-out';
+                } else {
+                    image.style.width = '100%';
+                    image.style.height = 'auto';
+                    image.style.cursor = 'zoom-in';
+                }
+            }
+        }
+
+        function adjustIframeHeight() {
+            const iframe = document.querySelector('iframe');
+            if (iframe) {
+                iframe.onload = function() {
+                    this.style.height = this.contentWindow.document.body.scrollHeight + 'px';
+                };
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', adjustIframeHeight);
+
+                // Автоматически применяем RTL для арабского языка
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentLang = '{{ request.LANGUAGE_CODE }}';
+            if (currentLang === 'ar') {
+                // Уже установлено через шаблон, но для надежности
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', 'ar');
+            }
+        });
+    </script>
+</body>
+</html>

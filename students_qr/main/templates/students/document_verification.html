@@ -1,0 +1,71 @@
+<!-- templates/students/document_verification.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подтверждение подлинности документа</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            background-color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .verification-container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .verification-text {
+            font-size: 24px;
+            line-height: 1.5;
+            color: #000000;
+            font-weight: normal;
+            margin-bottom: 2rem;
+        }
+        
+        .document-info {
+            font-size: 14px;
+            color: #666;
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ddd;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+            }
+            
+            .verification-container {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="verification-container">
+        <div class="verification-text">
+            Бюро культуры Арабской Республики Египет в Российской Федерации<br>
+            подтверждает подлинность данного документа
+        </div>
+        
+        <div class="document-info">
+            ID документа: {{ document_type }}_{{ document_id }}<br>
+            Дата проверки: {% now "d.m.Y H:i" %}
+        </div>
+    </div>
+</body>
+</html>

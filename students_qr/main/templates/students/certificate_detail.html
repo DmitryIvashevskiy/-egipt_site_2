@@ -1,0 +1,353 @@
+<!-- templates/students/certificate_detail.html -->
+<!DOCTYPE html>
+{% load i18n %}
+<html lang="{{ request.LANGUAGE_CODE }}" dir="{% if request.LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Справка" %} №{{ certificate.certificate_number }} - {{ student.full_name_english }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'students/css/style.css' %}">
+    <style>
+        .language-switcher {
+            margin-left: 20px;
+            display: inline-block;
+        }
+        
+        .language-btn {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            color: #495057;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .language-btn:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+        
+        .language-btn:active {
+            background: #dee2e6;
+        }
+        
+        /* RTL поддержка */
+        html[dir="rtl"] body {
+            text-align: right;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html[dir="rtl"] .header-content,
+        html[dir="rtl"] .footer-content,
+        html[dir="rtl"] .document-info-grid,
+        html[dir="rtl"] .info-group {
+            direction: rtl;
+        }
+        
+        html[dir="rtl"] .info-label {
+            text-align: right;
+            margin-left: 10px;
+            margin-right: 0;
+        }
+        
+        html[dir="rtl"] .back-button,
+        html[dir="rtl"] .scan-actions {
+            text-align: right;
+        }
+        
+        html[dir="rtl"] .btn {
+            text-align: center;
+        }
+    </style>
+</head>
+<body dir="{% if request.LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>{% trans "Сертификат" %}</h1>
+            
+            <div class="auth-info">
+                <!-- Переключатель языка -->
+                <div class="language-switcher">
+                    <form method="post" action="{% url 'students:toggle_language' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="language-btn" title="{% if request.LANGUAGE_CODE == 'ru' %}{% trans 'Переключить на арабский' %}{% else %}{% trans 'Переключить на русский' %}{% endif %}">
+                            {% if request.LANGUAGE_CODE == 'ru' %}
+                                AR
+                            {% else %}
+                                RU
+                            {% endif %}
+                        </button>
+                    </form>
+                </div>
+                
+                {% if user.is_authenticated %}
+                    <span class="user-greeting">{% trans "Добро пожаловать" %}, {{ user.username }}!</span>
+                    <form method="post" action="{% url 'students:logout' %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-logout">{% trans "Выйти" %}</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'students:login' %}" class="btn-login">{% trans "Войти" %}</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% if user.is_superuser %}
+        <div class="back-button">
+            <a href="{% url 'students:student_detail' student.id %}" class="btn btn-secondary">
+                ← {% trans "Назад к профилю студента" %}
+            </a>
+        </div>
+        {% endif %}
+
+        {% if user.is_authenticated and not user.is_superuser %}
+            <div class="user-only-content">
+                <h3>{% trans "Бюро культуры Арабской Республики Египет в Российской Федерации подтверждает подлинность данного документа" %}!</h3>
+                <p>.</p>
+            </div>
+        {% endif %}
+
+        <!-- Полная информация о справке -->
+        <section class="document-detail-section">
+            <h2 class="section-title">{% trans "Справка" %} №{{ certificate.certificate_number }}</h2>
+            
+            <div class="document-info-grid">
+                <!-- Основная информация -->
+                <div class="info-group">
+                    <h3>{% trans "Основная информация" %}</h3>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "ФИО студента" %}:</span>
+                        <span class="info-value">{{ student.full_name_english }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "ФИО (арабский)" %}:</span>
+                        <span class="info-value">{{ student.full_name_arabic }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Год рождения" %}:</span>
+                        <span class="info-value">{{ student.birth_date.year }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Тип справки" %}:</span>
+                        <span class="info-value">{{ certificate.get_certificate_type_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Номер справки" %}:</span>
+                        <span class="info-value">{{ certificate.certificate_number }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Дата выдачи" %}:</span>
+                        <span class="info-value">{{ certificate.issue_date|date:"d.m.Y" }}</span>
+                    </div>
+                </div>
+
+                <!-- Образовательная информация -->
+                <div class="info-group">
+                    <h3>{% trans "Образовательная информация" %}</h3>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Учебное учреждение" %}:</span>
+                        <span class="info-value">{{ certificate.issuing_institution }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Направление / специальность" %}:</span>
+                        <span class="info-value">{{ certificate.major }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Уровень образования" %}:</span>
+                        <span class="info-value">{{ certificate.get_education_level_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Курс обучения" %}:</span>
+                        <span class="info-value">
+                            {% if certificate.course %}
+                                {{ certificate.course }}
+                            {% else %}
+                                {% trans "Не указан" %}
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Форма обучения" %}:</span>
+                        <span class="info-value">{{ certificate.get_study_form_display }}</span>
+                    </div>
+                </div>
+
+                <!-- Периоды и цель -->
+                <div class="info-group">
+                    <h3>{% trans "Периоды и назначение" %}</h3>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Период обучения" %}:</span>
+                        <span class="info-value">
+                            {{ certificate.study_period_start|date:"d.m.Y" }} – {{ certificate.study_period_end|date:"d.m.Y" }}
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Период действия справки" %}:</span>
+                        <span class="info-value">
+                            {% if certificate.certificate_validity_period %}
+                                {{ certificate.certificate_validity_period|date:"d.m.Y" }}
+                            {% else %}
+                                {% trans "Не указан" %}
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">{% trans "Цель выдачи" %}:</span>
+                        <span class="info-value">{{ certificate.get_purpose_display }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Скан справки -->
+            <div class="document-scan-section">
+                <h3 class="section-title">{% trans "Скан справки" %}</h3>
+                
+                {% if certificate.certificate_scan %}
+                    <div class="scan-container">
+                        {% if certificate.certificate_scan.url|lower|slice:'-4:' == '.pdf' %}
+                            <!-- Для PDF файлов -->
+                            <div class="pdf-viewer">
+                                <iframe src="{{ certificate.certificate_scan.url }}" 
+                                        width="100%" 
+                                        height="600px" 
+                                        style="border: 1px solid #ddd; border-radius: 8px;">
+                                    {% trans "Ваш браузер не поддерживает просмотр PDF." %} 
+                                    <a href="{{ certificate.certificate_scan.url }}" download>
+                                        {% trans "Скачайте файл" %}
+                                    </a>
+                                </iframe>
+                                <div class="scan-actions">
+                                    <a href="{{ certificate.certificate_scan.url }}" 
+                                       download 
+                                       class="btn btn-download">
+                                        📥 {% trans "Скачать PDF" %}
+                                    </a>
+                                </div>
+                            </div>
+                        {% else %}
+                            <!-- Для изображений -->
+                            <div class="image-viewer">
+                                <img src="{{ certificate.certificate_scan.url }}" 
+                                     alt="{% trans 'Скан справки' %} №{{ certificate.certificate_number }}"
+                                     class="scan-image"
+                                     id="scanImage">
+                                <div class="scan-actions">
+                                    <a href="{{ certificate.certificate_scan.url }}" 
+                                       download 
+                                       class="btn btn-download">
+                                        📥 {% trans "Скачать изображение" %}
+                                    </a>
+                                    <button onclick="toggleFullscreen()" class="btn btn-primary">
+                                        🔍 {% trans "Увеличить" %}
+                                    </button>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <div class="no-scan">
+                        <p>{% trans "Скан справки не загружен" %}</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- QR код справки -->
+            {% if user.is_superuser %}
+            {% if certificate.certificate_qr %}
+            <div class="document-scan-section">
+                <h3 class="section-title">{% trans "QR код справки" %}</h3>
+                <div class="scan-container">
+                    <div class="image-viewer">
+                        <img src="{{ certificate.certificate_qr.url }}" 
+                             alt="{% trans 'QR код справки' %} №{{ certificate.certificate_number }}"
+                             class="scan-image qr-code">
+                        <div class="scan-actions">
+                            <a href="{{ certificate.certificate_qr.url }}" 
+                               download 
+                               class="btn btn-download">
+                                📥 {% trans "Скачать QR код" %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endif %}
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="organization-info">
+                <h3>{% trans "Международный образовательный центр" %}</h3>
+                <p>&copy; 2024 {% trans "Все права защищены" %}</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFullscreen() {
+            const image = document.getElementById('scanImage');
+            if (!image) return;
+            
+            if (image.classList.contains('fullscreen')) {
+                image.classList.remove('fullscreen');
+                image.style.cursor = 'zoom-in';
+            } else {
+                image.classList.add('fullscreen');
+                image.style.cursor = 'zoom-out';
+            }
+        }
+
+        // Закрыть полноэкранный режим по нажатию ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const image = document.getElementById('scanImage');
+                if (image && image.classList.contains('fullscreen')) {
+                    image.classList.remove('fullscreen');
+                    image.style.cursor = 'zoom-in';
+                }
+            }
+        });
+
+        // Закрыть полноэкранный режим при клике на изображение
+        document.addEventListener('click', function(e) {
+            const image = document.getElementById('scanImage');
+            if (image && image.classList.contains('fullscreen') && e.target === image) {
+                image.classList.remove('fullscreen');
+                image.style.cursor = 'zoom-in';
+            }
+        });
+
+        function adjustIframeHeight() {
+            const iframe = document.querySelector('iframe');
+            if (iframe) {
+                iframe.onload = function() {
+                    this.style.height = this.contentWindow.document.body.scrollHeight + 'px';
+                };
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', adjustIframeHeight);
+        
+        // Автоматически применяем RTL для арабского языка
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentLang = '{{ request.LANGUAGE_CODE }}';
+            if (currentLang === 'ar') {
+                // Уже установлено через шаблон, но для надежности
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', 'ar');
+            }
+        });
+    </script>
+</body>
+</html>

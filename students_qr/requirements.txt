@@ -1,0 +1,8 @@
+asgiref         
+Django          5.2.7
+pillow          
+pip             
+psycopg2-binary 
+python-decouple 
+qrcode          
+sqlparse        
